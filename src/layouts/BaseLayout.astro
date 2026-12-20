@@ -1,0 +1,177 @@
+---
+import '../styles/global.css';
+import { SITE_CONFIG, isConfiguredPixelId, isConfiguredGa4Id } from '../lib/config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: 'book' | 'website';
+  noIndex?: boolean;
+  includeBookSchema?: boolean;
+}
+
+const {
+  title = `${SITE_CONFIG.bookShortTitle} by ${SITE_CONFIG.authorName} | Stay Safe Online`,
+  description = "Plain-English guide to spotting fake texts, phishing emails, and online scams before it's too late. Get the free 60-Second Scam Checklist or buy on Amazon.",
+  canonicalPath = '/',
+  ogType = 'book',
+  noIndex = false,
+  includeBookSchema = true,
+} = Astro.props;
+
+const canonicalUrl = `${SITE_CONFIG.siteUrl}${canonicalPath === '/' ? '' : canonicalPath}`;
+const ogImageUrl = `${SITE_CONFIG.siteUrl}${SITE_CONFIG.ogImagePath}`;
+const hasMetaPixel = isConfiguredPixelId(SITE_CONFIG.metaPixelId);
+const hasGa4 = isConfiguredGa4Id(SITE_CONFIG.ga4Id);
+
+const bookJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: SITE_CONFIG.bookTitle,
+  author: {
+    '@type': 'Person',
+    name: SITE_CONFIG.authorName,
+    url: SITE_CONFIG.authorAmazonUrl,
+  },
+  bookFormat: 'https://schema.org/EBook',
+  inLanguage: 'en',
+  description,
+  image: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.bookCoverPath}`,
+  url: canonicalUrl,
+  offers: {
+    '@type': 'Offer',
+    url: SITE_CONFIG.amazonUrl,
+    availability: 'https://schema.org/InStock',
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:site_name" content={SITE_CONFIG.bookShortTitle} />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Typography: Archivo (sharp grotesk display) + Inter (clean readable body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JSON-LD Structured Data -->
+    {
+      includeBookSchema && (
+        <script type="application/ld+json" set:html={JSON.stringify(bookJsonLd)} />
+      )
+    }
+
+    <!-- Meta Pixel (only initialized if PUBLIC_META_PIXEL_ID is configured) -->
+    {
+      hasMetaPixel && (
+        <script is:inline define:vars={{ pixelId: SITE_CONFIG.metaPixelId }}>
+          !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+              n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+          })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', pixelId);
+          fbq('track', 'PageView');
+        </script>
+      )
+    }
+
+    <!-- Google Analytics 4 (only initialized if PUBLIC_GA4_ID is configured) -->
+    {
+      hasGa4 && (
+        <>
+          <script
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${SITE_CONFIG.ga4Id}`}
+          />
+          <script is:inline define:vars={{ ga4Id: SITE_CONFIG.ga4Id }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', ga4Id);
+          </script>
+        </>
+      )
+    }
+  </head>
+  <body class="min-h-screen flex flex-col bg-white text-[#27272A] antialiased selection:bg-[#FFD400] selection:text-[#111111]">
+    <!-- Minimal header (no nav menu, single light Amazon action) -->
+    <header class="w-full border-b border-zinc-200 bg-white">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-baseline gap-2.5 min-w-0">
+          <a
+            href="/"
+            class="font-display text-[15px] sm:text-base font-extrabold tracking-tight text-[#111111] whitespace-nowrap"
+          >
+            The Online <span class="text-[#C8102E]">Scam</span> Space
+          </a>
+          <span class="hidden sm:inline text-sm font-medium text-[#27272A] whitespace-nowrap">
+            by {SITE_CONFIG.authorName}
+          </span>
+        </div>
+
+        <a
+          href={SITE_CONFIG.amazonUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-amazon-location="header"
+          class="inline-flex items-center gap-1.5 rounded-sm bg-[#111111] hover:bg-[#27272A] text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2 whitespace-nowrap transition-colors shrink-0"
+        >
+          <span>Buy on Amazon</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <script>
+      import { captureTrackingParams, bindAmazonClickTracking } from '../lib/tracking';
+
+      captureTrackingParams();
+      bindAmazonClickTracking();
+    </script>
+  </body>
+</html>

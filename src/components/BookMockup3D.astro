@@ -1,0 +1,29 @@
+---
+import { SITE_CONFIG } from '../lib/config';
+
+interface Props {
+  loading?: 'eager' | 'lazy';
+  size?: 'lg' | 'md';
+}
+
+const { loading = 'eager', size = 'lg' } = Astro.props;
+
+const sizeClasses =
+  size === 'lg'
+    ? 'w-[235px] sm:w-[285px] lg:w-[340px] aspect-[5/8]'
+    : 'w-[190px] sm:w-[230px] aspect-[5/8]';
+---
+
+<div class="book-stage flex justify-center py-3">
+  <div class={`book-3d ${sizeClasses} bg-[#FFD400] overflow-hidden select-none`}>
+    <img
+      src={SITE_CONFIG.bookCoverPath}
+      alt={`Book cover for ${SITE_CONFIG.bookTitle} by ${SITE_CONFIG.authorName}`}
+      width="1000"
+      height="1600"
+      loading={loading}
+      decoding={loading === 'eager' ? 'sync' : 'async'}
+      class="block h-full w-full object-cover"
+    />
+  </div>
+</div>

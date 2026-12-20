@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-ink: #111111;
+  --color-body: #27272A;
+  --color-muted: #52525B;
+  --color-surface: #F4F4F5;
+  --color-hazard: #FFD400;
+  --color-hazard-hover: #EBC300;
+  --color-signal-red: #C8102E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #27272A;
+    background-color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Tactile 3D Book Presentation */
+.book-stage {
+  perspective: 1600px;
+}
+
+.book-3d {
+  position: relative;
+  transform: rotateY(-10deg) rotateX(1.5deg);
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  box-shadow:
+    -18px 24px 40px -12px rgba(0, 0, 0, 0.28),
+    -4px 8px 14px -4px rgba(0, 0, 0, 0.16);
+  border-radius: 2px 5px 5px 2px;
+}
+
+.book-3d:hover {
+  transform: rotateY(-5deg) rotateX(0.5deg) translateY(-2px);
+  box-shadow:
+    -22px 28px 46px -12px rgba(0, 0, 0, 0.32),
+    -6px 10px 16px -4px rgba(0, 0, 0, 0.18);
+}
+
+/* Soft binding crease for bright yellow cover */
+.book-3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 14px;
+  border-radius: 2px 0 0 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(0, 0, 0, 0.1) 28%,
+    rgba(255, 255, 255, 0.08) 54%,
+    rgba(0, 0, 0, 0.04) 76%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Paper page-edge block */
+.book-3d::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  right: -10px;
+  width: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    #fafafa 0px,
+    #fafafa 1px,
+    #e4e4e7 1px,
+    #d4d4d8 2px
+  );
+  border-radius: 0 2px 2px 0;
+  transform: rotateY(70deg);
+  transform-origin: left center;
+  box-shadow: inset 1px 0 2px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+}
+
+/* Subtle crisp shadow for the printable sheet preview */
+.paper-sheet {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 16px 32px -16px rgba(0, 0, 0, 0.16);
+}

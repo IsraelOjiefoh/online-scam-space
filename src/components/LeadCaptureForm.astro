@@ -1,0 +1,258 @@
+---
+interface Props {
+  formId: string;
+  sourceLocation: 'hero' | 'mid_page';
+  variant?: 'card' | 'inline';
+  submitLabel?: string;
+}
+
+const {
+  formId,
+  sourceLocation,
+  variant = 'card',
+  submitLabel = 'Send me the checklist',
+} = Astro.props;
+---
+
+<form
+  id={formId}
+  data-lead-form
+  data-source-location={sourceLocation}
+  novalidate
+  class="space-y-3"
+>
+  <!-- Honeypot anti-spam field -->
+  <div class="hidden" aria-hidden="true">
+    <label for={`${formId}-website`}>Website</label>
+    <input
+      id={`${formId}-website`}
+      name="website"
+      type="text"
+      tabindex="-1"
+      autocomplete="off"
+    />
+  </div>
+
+  {
+    variant === 'inline' ? (
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <div class="sm:col-span-4">
+          <label for={`${formId}-firstName`} class="sr-only">
+            First name (optional)
+          </label>
+          <input
+            id={`${formId}-firstName`}
+            name="firstName"
+            type="text"
+            autocomplete="given-name"
+            placeholder="First name"
+            class="w-full rounded-sm border border-zinc-300 bg-white px-3.5 py-3 text-base text-[#111111] placeholder:text-zinc-400 focus:border-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FFD400]"
+          />
+        </div>
+
+        <div class="sm:col-span-4">
+          <label for={`${formId}-email`} class="sr-only">
+            Email address
+          </label>
+          <input
+            id={`${formId}-email`}
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            inputmode="email"
+            placeholder="Email address"
+            class="w-full rounded-sm border border-zinc-300 bg-white px-3.5 py-3 text-base text-[#111111] placeholder:text-zinc-400 focus:border-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FFD400]"
+          />
+        </div>
+
+        <div class="sm:col-span-4">
+          <button
+            type="submit"
+            data-submit-btn
+            class="w-full h-full inline-flex items-center justify-center gap-2 rounded-sm bg-[#FFD400] hover:bg-[#EBC300] disabled:opacity-70 disabled:cursor-not-allowed text-[#111111] font-bold px-4 py-3 text-base transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+          >
+            <span data-btn-label>{submitLabel}</span>
+            <svg
+              data-btn-spinner
+              class="hidden h-4 w-4 animate-spin text-[#111111]"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    ) : (
+      <div class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label
+              for={`${formId}-firstName`}
+              class="block text-sm font-medium text-[#27272A] mb-1"
+            >
+              First name <span class="font-normal text-zinc-500">(optional)</span>
+            </label>
+            <input
+              id={`${formId}-firstName`}
+              name="firstName"
+              type="text"
+              autocomplete="given-name"
+              placeholder="First name"
+              class="w-full rounded-sm border border-zinc-300 bg-white px-3.5 py-2.5 text-base text-[#111111] placeholder:text-zinc-400 focus:border-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FFD400]"
+            />
+          </div>
+
+          <div>
+            <label
+              for={`${formId}-email`}
+              class="block text-sm font-medium text-[#27272A] mb-1"
+            >
+              Email address
+            </label>
+            <input
+              id={`${formId}-email`}
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              inputmode="email"
+              placeholder="Email address"
+              class="w-full rounded-sm border border-zinc-300 bg-white px-3.5 py-2.5 text-base text-[#111111] placeholder:text-zinc-400 focus:border-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FFD400]"
+            />
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          data-submit-btn
+          class="w-full inline-flex items-center justify-center gap-2 rounded-sm bg-[#FFD400] hover:bg-[#EBC300] disabled:opacity-70 disabled:cursor-not-allowed text-[#111111] font-bold px-5 py-3.5 text-base tracking-[-0.01em] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+        >
+          <span data-btn-label>{submitLabel}</span>
+          <svg
+            data-btn-spinner
+            class="hidden h-4 w-4 animate-spin text-[#111111]"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+          </svg>
+        </button>
+      </div>
+    )
+  }
+
+  <p
+    data-form-error
+    role="alert"
+    class="hidden rounded-sm border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-800"
+  ></p>
+
+  <p class="text-[13px] text-[#52525B]">
+    Free download. Unsubscribe anytime. Your email is never shared.
+  </p>
+</form>
+
+<script>
+  import { getTrackingParams } from '../lib/tracking';
+
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function initLeadForms(): void {
+    const forms = document.querySelectorAll<HTMLFormElement>('[data-lead-form]');
+
+    forms.forEach((form) => {
+      if (form.dataset.bound === 'true') return;
+      form.dataset.bound = 'true';
+
+      const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
+      const firstNameInput = form.querySelector<HTMLInputElement>('input[name="firstName"]');
+      const honeypotInput = form.querySelector<HTMLInputElement>('input[name="website"]');
+      const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
+      const btnLabel = form.querySelector<HTMLElement>('[data-btn-label]');
+      const btnSpinner = form.querySelector<SVGElement>('[data-btn-spinner]');
+      const errorBox = form.querySelector<HTMLElement>('[data-form-error]');
+
+      const originalLabel = btnLabel?.textContent ?? 'Send me the checklist';
+
+      const showError = (message: string) => {
+        if (!errorBox) return;
+        errorBox.textContent = message;
+        errorBox.classList.remove('hidden');
+      };
+
+      const clearError = () => {
+        if (!errorBox) return;
+        errorBox.textContent = '';
+        errorBox.classList.add('hidden');
+      };
+
+      const setLoading = (loading: boolean) => {
+        if (submitBtn) submitBtn.disabled = loading;
+        if (btnLabel) btnLabel.textContent = loading ? 'Sending...' : originalLabel;
+        if (btnSpinner) btnSpinner.classList.toggle('hidden', !loading);
+      };
+
+      emailInput?.addEventListener('input', clearError);
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        clearError();
+
+        const email = (emailInput?.value ?? '').trim();
+        const firstName = (firstNameInput?.value ?? '').trim();
+        const website = (honeypotInput?.value ?? '').trim();
+
+        if (!email || !EMAIL_PATTERN.test(email)) {
+          showError('Please enter a valid email address so we can send your checklist.');
+          emailInput?.focus();
+          return;
+        }
+
+        setLoading(true);
+
+        try {
+          const utms = getTrackingParams();
+          const response = await fetch('/api/subscribe', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              email,
+              firstName,
+              website,
+              sourceLocation: form.dataset.sourceLocation || 'landing_page',
+              ...utms,
+            }),
+          });
+
+          const data = (await response.json().catch(() => ({}))) as {
+            success?: boolean;
+            error?: string;
+          };
+
+          if (!response.ok || !data.success) {
+            showError(
+              data.error || 'Could not complete your request right now. Please try again.'
+            );
+            setLoading(false);
+            return;
+          }
+
+          window.location.href = '/thank-you';
+        } catch {
+          showError('Network error. Please check your connection and try again.');
+          setLoading(false);
+        }
+      });
+    });
+  }
+
+  initLeadForms();
+</script>

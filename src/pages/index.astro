@@ -1,0 +1,371 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookMockup3D from '../components/BookMockup3D.astro';
+import LeadCaptureForm from '../components/LeadCaptureForm.astro';
+import AmazonButton from '../components/AmazonButton.astro';
+import StickyMobileBar from '../components/StickyMobileBar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_CONFIG } from '../lib/config';
+
+const insideItems = [
+  {
+    num: '01',
+    title: "The Do's",
+    body: 'Simple habits that make you and your accounts a much harder target.',
+  },
+  {
+    num: '02',
+    title: "The Don'ts",
+    body: 'Common mistakes scammers rely on when they catch you busy or rushed.',
+  },
+  {
+    num: '03',
+    title: 'The warning signs',
+    body: 'How to spot fake bank texts, spoofed emails, bogus online stores, and fake tech support calls before you click, reply, or pay.',
+  },
+  {
+    num: '04',
+    title: 'Identity theft protection',
+    body: 'Practical ways to guard your personal details, passwords, and bank accounts.',
+  },
+  {
+    num: '05',
+    title: "What to do if you've been scammed",
+    body: 'The exact steps to take right away to stop further loss and start recovering.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${SITE_CONFIG.bookShortTitle} by ${SITE_CONFIG.authorName} | Stay Safe Online`}
+  description="Plain-English guide to spotting fake texts, phishing emails, and online scams before it's too late. Get the free 60-Second Scam Checklist or buy on Amazon."
+  canonicalPath="/"
+  ogType="book"
+  includeBookSchema={true}
+>
+  <!-- 1. HERO SECTION -->
+  <section id="hero-section" class="bg-white border-b border-zinc-200 pt-10 pb-16 sm:pt-14 sm:pb-20">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <!-- Copy + Opt-in -->
+        <div class="lg:col-span-7 space-y-6">
+          <h1 class="font-display text-[36px] sm:text-[46px] lg:text-[52px] font-extrabold tracking-[-0.03em] text-[#111111] leading-[1.06]">
+            One click is all it takes. Would you spot the scam first?
+          </h1>
+
+          <p class="text-[17px] sm:text-lg text-[#3F3F46] leading-[1.6] max-w-xl">
+            A plain-English guide to spotting fake messages, dodgy links, and impersonation calls
+            before you click or pay. Written for everyday households, not IT experts.
+          </p>
+
+          <!-- Mobile book cover -->
+          <div class="lg:hidden py-2">
+            <BookMockup3D loading="eager" size="md" />
+          </div>
+
+          <!-- Clean Opt-in Box -->
+          <div
+            id="lead-capture-hero"
+            class="bg-[#F4F4F5] border border-zinc-200 p-5 sm:p-7 rounded-sm"
+          >
+            <div class="mb-4 space-y-1.5">
+              <h2 class="font-display text-xl sm:text-[22px] font-bold tracking-[-0.02em] text-[#111111] leading-snug">
+                Get the free 1-page checklist and Chapter 1
+              </h2>
+              <p class="text-[15px] sm:text-base text-[#52525B]">
+                You get the printable 60-second checklist you can keep by your computer or fridge,
+                plus the full opening chapter as a PDF.
+              </p>
+            </div>
+
+            <LeadCaptureForm
+              formId="hero-lead-form"
+              sourceLocation="hero"
+              variant="card"
+              submitLabel="Send me the free checklist"
+            />
+          </div>
+
+          <p class="text-[15px] text-[#52525B]">
+            Ready for the full Kindle book?{' '}
+            <AmazonButton
+              location="hero"
+              label="Buy on Amazon"
+              variant="link"
+            />
+          </p>
+        </div>
+
+        <!-- Desktop 3D Book Presentation -->
+        <div class="hidden lg:flex lg:col-span-5 flex-col items-center justify-center">
+          <BookMockup3D loading="eager" size="lg" />
+          <div class="mt-6 text-center space-y-0.5">
+            <p class="font-display text-base font-bold text-[#111111]">
+              {SITE_CONFIG.authorName} <span class="font-normal text-[#52525B]">(V.P. Parker)</span>
+            </p>
+            <p class="text-sm text-[#52525B]">
+              Kindle Edition
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PUBLISHED DATA STRIP -->
+  <section class="bg-[#111111] text-white py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white">
+          Why people still get caught
+        </h2>
+        <p class="text-sm text-zinc-400">
+          Based on the latest full-year published reports (2025 editions)
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 border-y border-zinc-800 divide-y md:divide-y-0 md:divide-x divide-zinc-800">
+        <div class="py-8 md:py-10 md:pr-8 space-y-2">
+          <p class="font-display text-4xl sm:text-[44px] font-extrabold tracking-[-0.02em] text-[#FFD400]">
+            $20.88B
+          </p>
+          <p class="text-[16px] text-zinc-300 leading-relaxed">
+            Reported internet crime losses in one year, up 26% on 2024 (FBI 2025 IC3 Report).
+          </p>
+        </div>
+
+        <div class="py-8 md:py-10 md:px-8 space-y-2">
+          <p class="font-display text-4xl sm:text-[44px] font-extrabold tracking-[-0.02em] text-white">
+            1,008,597
+          </p>
+          <p class="text-[16px] text-zinc-300 leading-relaxed">
+            Complaints filed with the FBI in 2025, passing one million for the first time.
+          </p>
+        </div>
+
+        <div class="py-8 md:py-10 md:pl-8 space-y-2">
+          <p class="font-display text-4xl sm:text-[44px] font-extrabold tracking-[-0.02em] text-white">
+            Nearly 1 in 4
+          </p>
+          <p class="text-[16px] text-zinc-300 leading-relaxed">
+            Adults surveyed across 42 countries lost money to scams (23%, Global Anti-Scam Alliance
+            2025 report).
+          </p>
+        </div>
+      </div>
+
+      <p class="mt-7 text-sm text-zinc-400">
+        Scammers target young and old, cautious and confident. These are the latest published
+        full-year global and U.S. totals available.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. INSIDE THE BOOK -->
+  <section class="bg-white py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-5 lg:sticky lg:top-10 space-y-4">
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#111111] leading-[1.1]">
+            What&apos;s inside the book
+          </h2>
+          <p class="text-[17px] text-[#3F3F46] leading-[1.65]">
+            A warning you scroll past is forgotten by tomorrow. A book you own stays on your phone
+            or tablet so you can open it the moment something feels off.
+          </p>
+          <p class="text-base text-[#52525B]">
+            No technical jargon and no scare tactics. Just clear steps you can use the same day.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 border-t border-zinc-200 divide-y divide-zinc-200">
+          {
+            insideItems.map((item) => (
+              <div class="py-6 sm:py-7 grid grid-cols-12 gap-4 items-baseline">
+                <div class="col-span-2">
+                  <span class="font-display text-lg font-bold text-[#111111] bg-[#FFD400] px-2 py-0.5 rounded-xs">
+                    {item.num}
+                  </span>
+                </div>
+                <div class="col-span-10 space-y-1.5">
+                  <h3 class="font-display text-xl sm:text-2xl font-bold tracking-[-0.01em] text-[#111111]">
+                    {item.title}
+                  </h3>
+                  <p class="text-[16px] sm:text-[17px] text-[#3F3F46] leading-relaxed">
+                    {item.body}
+                  </p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHO THIS BOOK IS FOR -->
+  <section class="bg-[#F4F4F5] border-y border-zinc-200 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="max-w-2xl mb-10">
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#111111] leading-[1.1]">
+          Written for every household
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 border-t border-zinc-300 divide-y md:divide-y-0 md:divide-x divide-zinc-300">
+        <div class="py-7 md:py-8 md:pr-8 space-y-2">
+          <h3 class="font-display text-xl font-bold text-[#111111]">For you</h3>
+          <p class="text-[16px] text-[#3F3F46] leading-relaxed">
+            Spot realistic phishing texts, fake parcel alerts, and bogus checkout pages before you
+            enter card details.
+          </p>
+        </div>
+
+        <div class="py-7 md:py-8 md:px-8 space-y-2">
+          <h3 class="font-display text-xl font-bold text-[#111111]">
+            For parents and grandparents
+          </h3>
+          <p class="text-[16px] text-[#3F3F46] leading-relaxed">
+            A calm, plain-English guide they can check before answering unexpected phone calls or
+            urgent messages.
+          </p>
+        </div>
+
+        <div class="py-7 md:py-8 md:pl-8 space-y-2">
+          <h3 class="font-display text-xl font-bold text-[#111111]">For teenagers</h3>
+          <p class="text-[16px] text-[#3F3F46] leading-relaxed">
+            Helps younger readers catch social media traps, fake giveaways, and account takeover
+            links early.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-8 border-t border-zinc-300/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p class="text-base text-[#3F3F46]">
+          Keep one copy on hand for everyone in your family.
+        </p>
+        <AmazonButton
+          location="family_section"
+          label="Get your copy on Amazon"
+          variant="primary"
+          className="shrink-0"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MID-PAGE LEAD MAGNET WITH PRINTED SHEET PREVIEW -->
+  <section class="bg-white py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Printed Fridge-Sheet Preview -->
+        <div class="lg:col-span-5">
+          <div class="paper-sheet bg-white border border-zinc-300 p-6 sm:p-7 max-w-md mx-auto lg:mx-0">
+            <div class="flex items-center justify-between border-b-2 border-[#111111] pb-3 mb-4">
+              <div>
+                <p class="font-display text-lg font-extrabold text-[#111111]">
+                  The 60-Second Scam Check
+                </p>
+                <p class="text-xs text-[#52525B]">1-page printable PDF</p>
+              </div>
+              <span class="bg-[#FFD400] text-[#111111] text-[11px] font-bold px-2 py-0.5 rounded-xs">
+                FREE
+              </span>
+            </div>
+
+            <ul class="space-y-3 text-sm text-[#27272A]">
+              {[
+                'Did the message rush you or threaten to lock your account?',
+                'Did you call back using the official number on your card?',
+                'Is anyone asking for a one-time code or screen sharing?',
+                'Does the web address match the real company letter-for-letter?',
+              ].map((line) => (
+                <li class="flex items-start gap-3">
+                  <span
+                    class="mt-0.5 h-4 w-4 shrink-0 border border-zinc-400 bg-white"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="leading-snug">{line}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-5 pt-3 border-t border-zinc-200 flex items-center justify-between text-xs text-[#52525B]">
+              <span>Includes Chapter 1 PDF</span>
+              <span class="font-medium text-[#111111]">Print for your fridge or desk</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy + Inline Form -->
+        <div class="lg:col-span-7 space-y-5">
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#111111] leading-[1.1]">
+            Start with the free checklist first
+          </h2>
+          <p class="text-[17px] text-[#3F3F46] leading-relaxed">
+            Enter your email to download the 1-page printable checklist and read Chapter 1 of{' '}
+            <em>The Online Scam Space</em> before deciding on the full book.
+          </p>
+
+          <div class="pt-1">
+            <LeadCaptureForm
+              formId="mid-page-lead-form"
+              sourceLocation="mid_page"
+              variant="inline"
+              submitLabel="Download checklist"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6A. ABOUT THE AUTHOR -->
+  <section class="bg-[#F4F4F5] border-t border-zinc-200 py-14 sm:py-16">
+    <div class="mx-auto max-w-4xl px-5 sm:px-8">
+      <div class="flex flex-col sm:flex-row items-start gap-6">
+        <div
+          class="flex h-14 w-14 shrink-0 items-center justify-center bg-[#111111] text-[#FFD400] font-display text-lg font-extrabold select-none rounded-sm"
+          aria-hidden="true"
+        >
+          VP
+        </div>
+        <div class="space-y-1.5">
+          <h2 class="font-display text-2xl font-bold text-[#111111]">
+            About {SITE_CONFIG.authorName}
+          </h2>
+          <p class="text-[16px] sm:text-[17px] text-[#3F3F46] leading-relaxed">
+            {SITE_CONFIG.authorName} (publishing as V.P. Parker) wrote{' '}
+            <em>The Online Scam Space</em> to cut out technical jargon and give everyday households
+            a practical guide they can actually use.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6B. FINAL CLOSING CTA -->
+  <section class="bg-[#111111] text-white py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-5">
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.1]">
+        Scammers count on you not knowing their playbook.
+      </h2>
+      <p class="text-base sm:text-lg text-zinc-300 max-w-xl mx-auto leading-relaxed">
+        Own your copy today, keep it close, and stay one step ahead.
+      </p>
+      <div class="pt-3 flex flex-col items-center gap-3">
+        <AmazonButton
+          location="footer"
+          label="Buy now on Amazon"
+          variant="primary"
+          className="px-8 py-4 text-lg"
+        />
+        <p class="text-sm text-zinc-400">Available on Amazon Kindle</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER + STICKY MOBILE BAR -->
+  <Footer />
+  <StickyMobileBar />
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import { SITE_CONFIG } from '../lib/config';
+import type { AmazonClickLocation } from '../lib/tracking';
+
+interface Props {
+  location: AmazonClickLocation;
+  label?: string;
+  variant?: 'primary' | 'secondary' | 'outline' | 'link';
+  fullWidth?: boolean;
+  className?: string;
+}
+
+const {
+  location,
+  label = 'Buy on Amazon',
+  variant = 'primary',
+  fullWidth = false,
+  className = '',
+} = Astro.props;
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  primary:
+    'inline-flex items-center justify-center gap-2 rounded-sm bg-[#FFD400] hover:bg-[#EBC300] text-[#111111] font-bold px-6 py-3.5 text-base tracking-[-0.01em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]',
+  secondary:
+    'inline-flex items-center justify-center gap-2 rounded-sm bg-[#111111] hover:bg-[#27272A] text-white font-bold px-6 py-3.5 text-base tracking-[-0.01em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]',
+  outline:
+    'inline-flex items-center justify-center gap-2 rounded-sm border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white font-semibold px-5 py-3 text-base transition-colors',
+  link:
+    'inline-flex items-center gap-1 font-semibold text-[#111111] underline decoration-[#FFD400] decoration-2 underline-offset-4 hover:bg-[#FFD400]/30 transition-colors',
+};
+---
+
+<a
+  href={SITE_CONFIG.amazonUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-amazon-location={location}
+  class={`${variantClasses[variant]} ${fullWidth ? 'w-full' : ''} ${className}`}
+>
+  <span>{label}</span>
+</a>

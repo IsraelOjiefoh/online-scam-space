@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_CONFIG } from '../lib/config';
+---
+
+<BaseLayout
+  title={`Privacy Policy | ${SITE_CONFIG.bookShortTitle}`}
+  description={`Privacy Policy for ${SITE_CONFIG.bookShortTitle} by ${SITE_CONFIG.authorName}.`}
+  canonicalPath="/privacy"
+  ogType="website"
+  includeBookSchema={false}
+>
+  <article class="bg-white py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-5 sm:px-8 space-y-8">
+      <div class="space-y-3 border-b border-zinc-200 pb-6">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-[#52525B] hover:text-[#111111]"
+        >
+          &larr; Back to book page
+        </a>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#111111]">
+          Privacy Policy
+        </h1>
+        <p class="text-sm text-[#52525B]">Last updated: 2026</p>
+      </div>
+
+      <section class="space-y-2.5">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-[#111111]">
+          1. Information We Collect
+        </h2>
+        <p class="text-base text-[#27272A] leading-relaxed">
+          When you request the free 60-Second Scam Checklist and Chapter 1 of{' '}
+          <em>{SITE_CONFIG.bookTitle}</em>, we collect the email address and optional first name you
+          provide. We may also record basic campaign attribution parameters (such as UTM tags) so we
+          understand which advertisements or links helped you find this page.
+        </p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-[#111111]">
+          2. How We Use Your Information
+        </h2>
+        <p class="text-base text-[#27272A] leading-relaxed">
+          We use your email address to deliver the free checklist and sample chapter you requested,
+          and to send occasional plain-English online safety tips or updates about books by{' '}
+          {SITE_CONFIG.authorName}. We never sell, rent, or trade your personal information to third
+          parties.
+        </p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-[#111111]">
+          3. Third-Party Email Processor
+        </h2>
+        <p class="text-base text-[#27272A] leading-relaxed">
+          We use Brevo strictly to store subscriber contacts, deliver requested downloads, and
+          manage email preferences securely.
+        </p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-[#111111]">
+          4. Cookies, Meta Pixel &amp; Analytics
+        </h2>
+        <p class="text-base text-[#27272A] leading-relaxed">
+          This site may use standard analytics tools and advertising measurement technologies,
+          including the Meta (Facebook) Pixel and Google Analytics, to measure page visits,
+          checklist sign-ups, and outbound clicks to Amazon. You can control or disable cookies at
+          any time through your browser settings.
+        </p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-[#111111]">
+          5. Your Rights &amp; Opt-Out
+        </h2>
+        <p class="text-base text-[#27272A] leading-relaxed">
+          Every email we send includes a one-click unsubscribe link. You may also request access to,
+          correction of, or complete deletion of your email data at any time by contacting us at the
+          address below.
+        </p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-[#111111]">
+          6. Contact Us
+        </h2>
+        <p class="text-base text-[#27272A] leading-relaxed">
+          If you have any questions about this Privacy Policy or wish to request data removal,
+          please email{' '}
+          <a
+            href={`mailto:${SITE_CONFIG.contactEmail}`}
+            class="font-semibold text-[#111111] underline decoration-[#FFD400] decoration-2 underline-offset-4 hover:bg-[#FFD400]/30"
+          >
+            {SITE_CONFIG.contactEmail}
+          </a>
+          .
+        </p>
+      </section>
+    </div>
+  </article>
+
+  <Footer />
+</BaseLayout>

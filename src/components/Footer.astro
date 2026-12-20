@@ -1,0 +1,33 @@
+---
+import { SITE_CONFIG } from '../lib/config';
+---
+
+<footer class="border-t border-zinc-200 bg-white text-[#52525B] pb-24 md:pb-12 pt-10">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 space-y-6">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-zinc-200 pb-6">
+      <p class="text-sm text-[#52525B]">
+        &copy; 2026 {SITE_CONFIG.authorName}. All rights reserved.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
+        <a href="/privacy" class="text-[#111111] hover:underline underline-offset-4">
+          Privacy Policy
+        </a>
+        <a
+          href={SITE_CONFIG.amazonUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-amazon-location="footer"
+          class="text-[#111111] hover:underline underline-offset-4"
+        >
+          Buy on Amazon
+        </a>
+      </div>
+    </div>
+
+    <p class="max-w-3xl text-xs leading-relaxed text-zinc-500">
+      Amazon, Kindle, and all related logos are trademarks of Amazon.com, Inc. or its affiliates.
+      This page is not a part of the Facebook website or Meta Platforms, Inc.
+    </p>
+  </div>
+</footer>

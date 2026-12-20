@@ -1,0 +1,50 @@
+---
+import { SITE_CONFIG } from '../lib/config';
+---
+
+<div
+  id="sticky-mobile-bar"
+  class="md:hidden fixed inset-x-0 bottom-0 z-40 translate-y-full opacity-0 pointer-events-none transition-all duration-300 border-t border-zinc-200 bg-white/98 backdrop-blur-xs shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-4 py-2.5"
+  aria-hidden="true"
+>
+  <div class="mx-auto max-w-md flex items-center gap-2.5">
+    <a
+      href="#lead-capture-hero"
+      class="flex-1 inline-flex items-center justify-center rounded-sm bg-[#FFD400] hover:bg-[#EBC300] text-[#111111] font-bold text-sm px-3.5 py-2.5 text-center"
+    >
+      Get Free Checklist
+    </a>
+    <a
+      href={SITE_CONFIG.amazonUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-amazon-location="mobile_sticky"
+      class="inline-flex items-center justify-center rounded-sm border border-[#111111] bg-white text-[#111111] font-semibold text-sm px-3.5 py-2.5 whitespace-nowrap"
+    >
+      Buy on Amazon
+    </a>
+  </div>
+</div>
+
+<script>
+  const heroSection = document.getElementById('hero-section');
+  const stickyBar = document.getElementById('sticky-mobile-bar');
+
+  if (heroSection && stickyBar && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+
+        stickyBar.classList.toggle('translate-y-full', !pastHero);
+        stickyBar.classList.toggle('opacity-0', !pastHero);
+        stickyBar.classList.toggle('pointer-events-none', !pastHero);
+        stickyBar.setAttribute('aria-hidden', pastHero ? 'false' : 'true');
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(heroSection);
+  }
+</script>
