@@ -20,6 +20,7 @@ export const SITE_CONFIG = {
   contactEmail: cleanEnv(import.meta.env.PUBLIC_CONTACT_EMAIL, 'hello@yourdomain.com'),
   metaPixelId: cleanEnv(import.meta.env.PUBLIC_META_PIXEL_ID, ''),
   ga4Id: cleanEnv(import.meta.env.PUBLIC_GA4_ID, ''),
+  googleSiteVerification: cleanEnv(import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION, ''),
   checklistPdfPath: '/assets/scam-checklist.pdf',
   bookCoverPath: '/assets/book-cover.jpg',
   ogImagePath: '/assets/book-cover.jpg',

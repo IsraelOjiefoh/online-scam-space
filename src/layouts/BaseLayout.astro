@@ -57,6 +57,14 @@ const bookJsonLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    {
+      SITE_CONFIG.googleSiteVerification && (
+        <meta
+          name="google-site-verification"
+          content={SITE_CONFIG.googleSiteVerification}
+        />
+      )
+    }
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
